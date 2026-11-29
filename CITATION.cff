@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this repository or its data, please cite it and the upstream paper."
+title: "Threshold ML-DSA over a home network: preliminary measurements"
+type: software
+version: "v0.1"
+date-released: "2026-11-29"
+license: Apache-2.0
+repository-code: "https://github.com/Edrygr/threshold-mldsa-home-network"
+authors:
+  - family-names: Garcia
+    given-names: Edry
+    affiliation: "Fennec IT LLC"
+abstract: >
+  Experimental, unaudited research harness and preliminary results for threshold ML-DSA signing between a
+  client and a co-signer over a regular home network. Not for production.
+references:
+  - type: conference-paper
+    title: "Efficient Threshold ML-DSA"
+    authors:
+      - {family-names: Celi, given-names: Sofía}
+      - {family-names: del Pino, given-names: Rafaël}
+      - {family-names: Espitau, given-names: Thomas}
+      - {family-names: Niot, given-names: Guilhem}
+      - {family-names: Prest, given-names: Thomas}
+    collection-title: "35th USENIX Security Symposium (USENIX Security 2026)"
+    year: 2026
+    url: "https://www.usenix.org/conference/usenixsecurity26/presentation/celi"
+    notes: "ePrint 2026/013, https://eprint.iacr.org/2026/013"
+  - type: software
+    title: "Threshold-ML-DSA (implementation), commit 66e269e75dd8f5d722675a3d276a1aedc58bc4ef"
+    url: "https://github.com/Threshold-ML-DSA/Threshold-ML-DSA"
+  - type: software
+    title: "CIRCL: Cloudflare Interoperable, Reusable Cryptographic Library"
+    authors:
+      - {name: "Cloudflare, Inc."}
+    url: "https://github.com/cloudflare/circl"

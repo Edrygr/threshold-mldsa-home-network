@@ -1,0 +1,8 @@
+outreach/
+*.token
+lab-token
+.env
+netbench/cosigner
+netbench/netclient
+__pycache__/
+.DS_Store

@@ -1,0 +1,4 @@
+github.com/Threshold-ML-DSA/Threshold-ML-DSA/implementation v0.0.0-20260905090722-66e269e75dd8 h1:zYAjI1uadZz6bcIbH+C4zlBuV2+g5GjK2gKcbGTymhI=
+github.com/Threshold-ML-DSA/Threshold-ML-DSA/implementation v0.0.0-20260905090722-66e269e75dd8/go.mod h1:uddAzsPgqdMAYatqJ0lsjX1oECcQLIlRpzZh3pJrofs=
+golang.org/x/sys v0.10.0 h1:SqMFp9UcQJZa+pmYuAKjd9xq1f0j5rLcDIk0mj4qAsA=
+golang.org/x/sys v0.10.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=

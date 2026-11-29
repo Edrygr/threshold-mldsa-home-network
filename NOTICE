@@ -1,0 +1,18 @@
+Threshold ML-DSA over a home network
+Copyright 2026 Edry Garcia, Fennec IT LLC. Licensed under the Apache License, Version 2.0.
+
+This project contains NO source code copied from the projects below. It depends on them as Go modules.
+
+1. Threshold-ML-DSA (https://github.com/Threshold-ML-DSA/Threshold-ML-DSA), pinned to commit
+   66e269e75dd8f5d722675a3d276a1aedc58bc4ef. This is the implementation of the scheme described in
+   "Efficient Threshold ML-DSA" by Sofia Celi, Rafael del Pino, Thomas Espitau, Guilhem Niot and Thomas Prest
+   (USENIX Security 2026, https://eprint.iacr.org/2026/013). The upstream repository is a derivative of
+   Cloudflare's CIRCL and carries its own license and copyright notices (BSD 3-Clause, "Copyright (c) 2019
+   Cloudflare. All rights reserved."), which apply to that code. See the upstream repository for the full text.
+
+2. CIRCL (https://github.com/cloudflare/circl), Cloudflare, Inc. BSD 3-Clause License. The upstream
+   implementation is built on it.
+
+3. github.com/coder/websocket (ISC License) is used by the network harness.
+
+Neither the upstream authors nor Cloudflare endorse or are affiliated with this project.

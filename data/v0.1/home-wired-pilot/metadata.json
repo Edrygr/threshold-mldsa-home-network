@@ -1,0 +1,10 @@
+{
+ "scenario": "home-wired-pilot",
+ "version": "v0.1",
+ "date": "2026-11-28",
+ "network_type": "Wired Gigabit Ethernet (USB adapter, 1000baseT full duplex)",
+ "client": "MacBook Pro Apple M4, AC",
+ "note": "SMALL PILOT: ML-DSA-44 only, 50 signatures per path, taken while the TCP uplink to the internet measured ~1-1.5 Mbit/s; NOT the good-uplink wired reference scenario",
+ "upstream_commit": "66e269e75dd8f5d722675a3d276a1aedc58bc4ef",
+ "scenario_note": "files sign-lan/cf-open/cf-new; echo-* and sizes-* are echo RTT series (sizes-* 32 B..16 KB x100)"
+}

@@ -1,0 +1,8 @@
+{
+ "scenario": "compute (no network)",
+ "version": "v0.1",
+ "hardware_client": "MacBook Pro Apple M4 24 GB",
+ "hardware_vm": "2 vCPU on Xeon E5-2670 v3",
+ "blocks": "ac, bat (battery), bat_lpm (battery + Low Power Mode)",
+ "upstream_commit": "66e269e75dd8f5d722675a3d276a1aedc58bc4ef"
+}

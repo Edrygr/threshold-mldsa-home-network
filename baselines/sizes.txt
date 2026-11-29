@@ -1,0 +1,6 @@
+mldsa44 pk 1312 sig 2420
+mldsa65 pk 1952 sig 3309
+mldsa87 pk 2592 sig 4627
+thmldsa44 pk 1312 sig 2420
+thmldsa65 pk 1952 sig 3309
+thmldsa87 pk 2592 sig 4627

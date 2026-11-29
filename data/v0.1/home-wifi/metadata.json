@@ -1,0 +1,15 @@
+{
+ "scenario": "home-wifi",
+ "version": "v0.1",
+ "date": "2026-11-29",
+ "start_pst": "10:32:48",
+ "end_pst": "13:54",
+ "network_type": "Wi-Fi (802.11ax, 5 GHz, 80 MHz channel 44)",
+ "client": "MacBook Pro Apple M4, AC power, Low Power Mode off",
+ "cosigner": "VM 2 vCPU (Xeon E5-2670 v3 host) on a home server, behind Cloudflare Tunnel (Las Vegas edge, cf-ray LAS)",
+ "uplink_downlink": "see network_quality.csv (Apple networkQuality at start/75%/end)",
+ "wifi": "see wifi.csv",
+ "host_cpu": "see cpu_summary.csv",
+ "upstream_commit": "66e269e75dd8f5d722675a3d276a1aedc58bc4ef",
+ "scenario_note": "in this scenario 'lan' = Wi-Fi to the VM, not cable; ip family IPv4 forced; ML-DSA-44/65/87, 2-of-2, 1000 signatures x 3 runs per configuration, blocks of 25 interleaved in random order; airdrop/handoff state not verified"
+}

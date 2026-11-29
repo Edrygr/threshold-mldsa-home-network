@@ -1,0 +1,4 @@
+moment,phy_mode,channel,signal_dbm,noise_dbm,tx_rate_mbps,mcs
+start,802.11ax,"44 (5GHz, 80MHz)",-72,-94,144,1
+at75pct,802.11ax,"44 (5GHz, 80MHz)",-68,-94,144,1
+end,802.11ax,"44 (5GHz, 80MHz)",-70,-93,144,3
