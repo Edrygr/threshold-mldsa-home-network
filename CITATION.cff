@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this repository or its data, please cite it and the upstream paper."
 title: "Threshold ML-DSA over a home network: preliminary measurements"
 type: software
-version: "v0.1"
+version: "v0.2"
 date-released: "2026-11-29"
 license: Apache-2.0
 repository-code: "https://github.com/Edrygr/threshold-mldsa-home-network"

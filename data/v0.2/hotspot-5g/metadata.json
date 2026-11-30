@@ -1,0 +1,22 @@
+{
+ "version": "v0.2",
+ "date": "2026-11-29",
+ "client": "MacBook Pro Apple M4, AC power, Low Power Mode off",
+ "upstream_commit": "66e269e75dd8f5d722675a3d276a1aedc58bc4ef",
+ "cosigner": "VM 2 vCPU (Xeon E5-2670 v3 host) on a home server, reached through the home Nginx Proxy Manager reverse proxy (port 443, wildcard certificate, WebSocket enabled)",
+ "design": "ML-DSA-44, 2-of-2, 1 warm-up signature per chunk, chunks of 25 signatures interleaved in random order across routes (seed 1000+run), every signature verified, IPv4 forced; unfinished/failed chunk attempts are repeated and counted in failures.csv",
+ "scenario": "hotspot-5g",
+ "start_pst": "20:46",
+ "end_pst": "21:54",
+ "network_type": "Phone hotspot over Wi-Fi to a US mobile carrier (5G, full signal); client OUTSIDE the home network, same metro area as the home server",
+ "routes": [
+  "b-open",
+  "b-new",
+  "c-open",
+  "c-new"
+ ],
+ "route_note": "B = Cloudflare proxied -> home reverse proxy -> VM. C = DNS only -> home reverse proxy -> VM, so route C crosses the carrier network, the internet and the HOME ISP UPLINK/WAN edge. open = one connection reused; new = a new connection per signature. No lan route (not reachable from outside).",
+ "runs": "3 runs x 300 signatures x 4 routes = 3600 signatures, plus a second pass that repeated the chunks of route C-new that had failed (resumable run)",
+ "edge": "Cloudflare colo LAX on route B; none on C",
+ "caveats": "no CPU loggers (not reachable from outside); route C-new had many connection failures (see failures.csv); one phone, one carrier, one hour; another VM on the same host stayed suspended"
+}

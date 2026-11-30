@@ -1,0 +1,23 @@
+{
+ "version": "v0.2",
+ "date": "2026-11-29",
+ "client": "MacBook Pro Apple M4, AC power, Low Power Mode off",
+ "upstream_commit": "66e269e75dd8f5d722675a3d276a1aedc58bc4ef",
+ "cosigner": "VM 2 vCPU (Xeon E5-2670 v3 host) on a home server, reached through the home Nginx Proxy Manager reverse proxy (port 443, wildcard certificate, WebSocket enabled)",
+ "design": "ML-DSA-44, 2-of-2, 1 warm-up signature per chunk, chunks of 25 signatures interleaved in random order across routes (seed 1000+run), every signature verified, IPv4 forced; unfinished/failed chunk attempts are repeated and counted in failures.csv",
+ "scenario": "home-nginx-routes",
+ "start_pst": "19:41",
+ "end_pst": "20:10",
+ "network_type": "Home Wi-Fi (802.11ax, 5 GHz, 80 MHz), client inside the house",
+ "routes": [
+  "lan",
+  "b-open",
+  "b-new",
+  "c-open",
+  "c-new"
+ ],
+ "route_note": "lan = Wi-Fi straight to the VM (reference). B = Cloudflare proxied (orange cloud) -> home reverse proxy -> VM. C = DNS only -> home reverse proxy -> VM. open = one connection reused; new = a new connection per signature. With the client inside the house, route C is NAT hairpin through the home router and does NOT cross the ISP uplink; route B does (client -> Cloudflare -> home public IP).",
+ "runs": "3 runs x 500 signatures x 5 routes = 7500 signatures",
+ "edge": "Cloudflare colo LAS on route B; none on lan and C",
+ "caveats": "a premature 'end' record (watcher bug) was discarded and a real one taken; no 75% record; the start echo series overlaps that premature record and is not reliable; another VM on the same host was suspended during the campaign"
+}

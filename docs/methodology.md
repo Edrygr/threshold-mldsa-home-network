@@ -25,9 +25,16 @@ Upstream's `threshold-mldsa-bench` (`type=d`), unmodified, built as `thbench`, n
 - **Recording between blocks** (`netbench/pause_record.py`): at the start, at about 75 % and at the end, the campaign process is paused between blocks (the measuring block always finishes first; nothing else measures), and the script records Apple `networkQuality -v`, the Wi-Fi link (`system_profiler SPAirPortDataType`), the Mac state, and an echo series at 32 B / 6144 B / 16384 B (30 samples) over both paths.
 - **Model check:** measured median vs compute + attempts x RTTs (model A: 3 x RTT at 32 B; model B: RTTs interpolated at the real round sizes). Used as a diagnostic, not as a result.
 
+## 3b. v0.2 routes (reverse proxy) and adding a scenario
+
+- **Routes:** `lan` (Wi-Fi straight to the VM, reference); **B** = DNS record proxied by Cloudflare → home public IP → reverse proxy → VM; **C** = DNS only → home public IP → reverse proxy → VM; `open` = one connection reused, `new` = a new connection per signature.
+- **Where the client is matters:** inside the house, route C is a router NAT hairpin and does not cross the home internet connection. Outside the house (phone hotspot) it does. Every v0.2 table states which.
+- **Campaign scripts:** same design as v0.1 (blocks of 25 shuffled across routes, 1 warm-up per block, echo probes between blocks, records at the start, ~75 % and the end). A campaign is resumable, and chunk attempts that fail to connect are repeated and counted (`failures.csv`).
+- **Adding a scenario:** (1) run a campaign that writes one CSV per block of signatures (`r<run>-p<param>-<route>-c<k>.csv`), `meta.csv` (one row per attempt) and echo probes; (2) record `networkQuality`, the Wi-Fi link and the echo series at the start, ~75 % and the end; (3) sanitize (section 4); (4) put the result in `data/<version>/<scenario>/` with a `metadata.json` that lists `routes`; (5) run `python3 analysis/analyze_routes.py data/<version>/<scenario>`; (6) add the same tables, with the condition in each title, to `RESULTS-PRELIMINARY.md` and a row to its changelog.
+
 ## 4. Sanitization of published data
 
-Per-signature CSVs are published as measured. The Cloudflare `cf-ray` is reduced to its edge code (e.g. `LAS`). `networkQuality` and Wi-Fi records are reduced to capacities and link parameters. Host/VM CPU logs are published only as summaries. Hostnames, IP addresses, SSH details, tokens and network names are not published.
+Per-signature CSVs are published as measured. The Cloudflare `cf-ray` is reduced to its edge code (e.g. `LAS`). `networkQuality` and Wi-Fi records are reduced to capacities and link parameters. Host/VM CPU logs are published only as summaries. Hostnames, IP addresses, SSH details, tokens and network names are not published. For v0.2 the failed-attempt logs are reduced to a cause category (`failures.csv`), and the location of the hotspot is given only as a mobile carrier in the same metro area.
 
 ## 5. How to add a new scenario
 
