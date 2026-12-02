@@ -35,7 +35,7 @@ All network numbers were taken on an ordinary **home network**, not in a lab or 
 - **Wired pilot (v0.1):** gigabit Ethernet through a USB adapter, 50 signatures per path, ML-DSA-44 only. At the time, the TCP uplink to the internet measured only about 1–1.5 Mbit/s. This is a small pilot, **not** the good-uplink wired reference scenario, which is still to be measured.
 - **IPv4 only.** The tests were forced to IPv4.
 - Details per scenario: `data/<version>/<scenario>/metadata.json`, `wifi.csv`, `network_quality.csv`.
-- **Latest (v0.2):** see section 6 of [`RESULTS-PRELIMINARY.md`](RESULTS-PRELIMINARY.md), including a correction to a reading of v0.1.
+- **Latest (v0.3):** see sections 6 and 7 of [`RESULTS-PRELIMINARY.md`](RESULTS-PRELIMINARY.md): v0.2 includes a correction to a reading of v0.1; v0.3 adds a second hotspot session that replicates the latencies but not the connection failures.
 
 ## What is measured
 
@@ -69,6 +69,10 @@ python3 analysis/compare_scenarios.py
 # v0.2 route scenarios
 python3 analysis/analyze_routes.py data/v0.2/home-nginx-routes
 python3 analysis/analyze_routes.py data/v0.2/hotspot-5g
+
+# v0.3 second hotspot session
+python3 analysis/analyze_routes.py data/v0.3/hotspot-5g-session2
+python3 analysis/analyze_connprobe.py data/v0.3/hotspot-5g-session2
 ```
 
 `netbench/campaign.py` is the campaign orchestrator and `netbench/pause_record.py` records the link state between blocks; both read the co-signer URL and SSH targets from environment variables (see the top of each file). The key material used in the harness is derived from a **public test seed**; never use it for anything real.
@@ -80,7 +84,7 @@ Local compute benchmarks: build upstream's `threshold-mldsa-bench` yourself and 
 - Home measurements are from one home, one ISP, one Wi-Fi, one day (2026-11-29, 10:32–13:54 PST). Network quality varied during the campaign.
 - One client machine and one VM model. Single run window for the Wi-Fi campaign.
 - Dependence of round-trip time on message size: in v0.2 it shows up on a non-Cloudflare path too whenever the traffic crosses the home internet connection, so it is not specific to Cloudflare; **which link limits it is still open**, not a conclusion.
-- v0.2 hotspot test: one phone, one carrier, one hour, a 2.4 GHz Wi-Fi link to the phone; route C with a new connection per signature failed in 47 % of chunk attempts for a reason we did not establish (the loss is before the reverse proxy).
+- v0.2 hotspot test: one phone, one carrier, one hour, a 2.4 GHz Wi-Fi link to the phone; route C with a new connection per signature failed in 47 % of chunk attempts for a reason we did not establish (the loss is before the reverse proxy). A second session the next night (v0.3) did **not** reproduce those failures (0 of 36), so this is one observation, not yet a property of the route.
 - Key generation is a trusted-dealer split from a seed, not a distributed key generation. No WebAuthn integration yet.
 - Mac-side compute in the network campaign is several times higher than in the isolated local benchmark; the cause is not established.
 - AirDrop/Handoff state during the Wi-Fi campaign was not verified.

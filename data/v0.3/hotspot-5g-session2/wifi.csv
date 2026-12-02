@@ -1,0 +1,4 @@
+moment,phy_mode,channel,signal_dbm,noise_dbm,tx_rate_mbps,mcs
+start,802.11ax,"6 (2GHz, 20MHz)",-31,-85,229,9
+at75pct,802.11ax,"6 (2GHz, 20MHz)",-29,-85,229,9
+end,802.11ax,"6 (2GHz, 20MHz)",-29,-83,229,9

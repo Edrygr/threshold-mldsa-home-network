@@ -1,0 +1,22 @@
+{
+ "version": "v0.3",
+ "date": "2026-12-01",
+ "client": "MacBook Pro Apple M4, AC power, Low Power Mode off",
+ "upstream_commit": "66e269e75dd8f5d722675a3d276a1aedc58bc4ef",
+ "cosigner": "VM 2 vCPU (Xeon E5-2670 v3 host) on a home server, reached through the home Nginx Proxy Manager reverse proxy (port 443, wildcard certificate, WebSocket enabled)",
+ "design": "ML-DSA-44, 2-of-2, 1 warm-up signature per chunk, chunks of 25 signatures interleaved in random order across routes (a different shuffle seed than v0.2), every signature verified, IPv4 forced; unfinished/failed chunk attempts are repeated and counted in failures.csv",
+ "scenario": "hotspot-5g-session2",
+ "start_pst": "00:40",
+ "end_pst": "01:29",
+ "network_type": "Phone hotspot over Wi-Fi to a US mobile carrier (5G); client OUTSIDE the home network, same metro area as the home server; same phone, same carrier and same Wi-Fi setup as the v0.2 hotspot test, repeated the following night (after midnight)",
+ "routes": [
+  "b-open",
+  "b-new",
+  "c-open",
+  "c-new"
+ ],
+ "route_note": "B = Cloudflare proxied -> home reverse proxy -> VM. C = DNS only -> home reverse proxy -> VM, so route C crosses the carrier network, the internet and the HOME ISP UPLINK/WAN edge. open = one connection reused; new = a new connection per signature. No lan route (not reachable from outside).",
+ "runs": "3 runs x 300 signatures x 4 routes = 3600 signatures",
+ "edge": "Cloudflare colo LAX on route B; none on C",
+ "caveats": "no CPU loggers (not reachable from outside); one phone, one carrier, one hour; this session repeated the v0.2 hotspot test and did NOT reproduce the connection failures of route C-new (0 failed chunk attempts here against 47 percent there); the cause of those failures is not established; connprobe.csv (connection-open probe, TCP and TLS only, 100 attempts per route and gap) was taken right after the campaign, in the same session; another VM on the same host stayed suspended"
+}
