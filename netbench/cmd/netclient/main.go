@@ -147,6 +147,8 @@ func main() {
 	sizes := flag.String("sizes", "32", "echo payload sizes in bytes, comma separated")
 	out := flag.String("out", "", "CSV file for per-operation results")
 	ipv4 := flag.Bool("ipv4", true, "force IPv4 for all connections")
+	gap := flag.Duration("gap", 0, "echo mode: pause before every sample, warm-up included (spaced mode); 0 = back-to-back burst")
+	timing := flag.Bool("timing", false, "echo mode: use /echot; the cosigner prepends 24 bytes (recv ns, send ns, proc ns) to the echoed payload")
 	flag.Parse()
 	if *base == "" {
 		log.Fatal("-url is required")
@@ -158,7 +160,7 @@ func main() {
 	perSig := *connMode == "new"
 
 	if *mode == "echo" {
-		w, closeCSV := openCSV(*out, []string{"size", "idx", "rtt_us", "connect_us", "cf_ray", "family"})
+		w, closeCSV := openCSV(*out, []string{"size", "idx", "rtt_us", "connect_us", "cf_ray", "family", "t_send_ns", "t_recv_ns", "srv_recv_ns", "srv_send_ns", "srv_proc_ns", "gap_ms"})
 		defer closeCSV()
 		for _, ss := range strings.Split(*sizes, ",") {
 			size, _ := strconv.Atoi(strings.TrimSpace(ss))
@@ -167,8 +169,12 @@ func main() {
 			var ci *connInfo
 			var err error
 			rays := map[string]int{}
+			ep := "/echo"
+			if *timing {
+				ep = "/echot"
+			}
 			if !perSig {
-				if ci, err = dial(ctx, base0+"/echo"); err != nil {
+				if ci, err = dial(ctx, base0+ep); err != nil {
 					log.Fatalf("dial: %v", err)
 				}
 				rays[colo(ci.cfRay)]++
@@ -176,18 +182,29 @@ func main() {
 			}
 			for i := -*warm; i < *count; i++ {
 				if perSig {
-					if ci, err = dial(ctx, base0+"/echo"); err != nil {
+					if ci, err = dial(ctx, base0+ep); err != nil {
 						log.Fatalf("dial: %v", err)
 					}
+				}
+				if *gap > 0 {
+					time.Sleep(*gap)
 				}
 				t0 := time.Now()
 				if err := ci.c.Write(ctx, websocket.MessageBinary, payload); err != nil {
 					log.Fatal(err)
 				}
-				if _, _, err := ci.c.Read(ctx); err != nil {
+				_, resp, err := ci.c.Read(ctx)
+				if err != nil {
 					log.Fatal(err)
 				}
-				d := time.Since(t0)
+				tr := time.Now()
+				d := tr.Sub(t0)
+				var sRecv, sSend, sProc string
+				if *timing && len(resp) >= 24 {
+					sRecv = fmt.Sprint(binary.BigEndian.Uint64(resp[0:8]))
+					sSend = fmt.Sprint(binary.BigEndian.Uint64(resp[8:16]))
+					sProc = fmt.Sprint(binary.BigEndian.Uint64(resp[16:24]))
+				}
 				if i >= 0 {
 					rtts = append(rtts, f64(d))
 					if perSig {
@@ -195,7 +212,7 @@ func main() {
 						rays[colo(ci.cfRay)]++
 					}
 					if w != nil {
-						w.Write([]string{fmt.Sprint(size), fmt.Sprint(i), us(d), us(ci.connect), ci.cfRay, ci.family})
+						w.Write([]string{fmt.Sprint(size), fmt.Sprint(i), us(d), us(ci.connect), ci.cfRay, ci.family, fmt.Sprint(t0.UnixNano()), fmt.Sprint(tr.UnixNano()), sRecv, sSend, sProc, fmt.Sprint(gap.Milliseconds())})
 					}
 				}
 				if perSig {

@@ -257,13 +257,14 @@ date,hour,operation,network,campaign,status,route,scheme,n,invalid,median_ms,p95
 2026-12-15,17,sign,cellular-usb,night-20261215,pilot,c-open,threshold-mldsa44,10,0,287.8,754.7,817.6,1.50
 2026-12-15,17,sign,cellular-usb,night-20261215,pilot,c-open,threshold-mldsa65,10,0,453.6,911.4,1110.2,1.70
 2026-12-15,17,sign,cellular-usb,night-20261215,pilot,c-open,threshold-mldsa87,10,0,356.9,1220.1,1330.8,1.70
+2026-12-15,18,login,cellular-usb,night-20261215,ok,b-open,ecdsa-p256,25,0,141.0,159.6,163.5,1.00
 2026-12-15,18,login,cellular-usb,night-20261215,pilot,unknown,ecdsa-p256,10,0,288.6,639.3,733.4,1.00
 2026-12-15,18,login,cellular-usb,night-20261215,pilot,unknown,threshold-mldsa44,10,0,1005.3,1793.1,1903.4,1.90
 2026-12-15,18,sign,cellular-usb,night-20261215,ok,b-new,threshold-mldsa44,200,0,707.6,1631.0,2445.0,1.75
 2026-12-15,18,sign,cellular-usb,night-20261215,ok,b-open,threshold-mldsa44,175,0,286.3,994.7,1459.3,1.82
 2026-12-15,18,sign,cellular-usb,night-20261215,ok,b-open,threshold-mldsa65,50,0,422.9,1399.9,2199.2,1.92
 2026-12-15,18,sign,cellular-usb,night-20261215,ok,b-open,threshold-mldsa87,75,0,412.5,1317.9,1727.6,1.52
-2026-12-15,18,sign,cellular-usb,night-20261215,ok,c-new,threshold-mldsa44,150,0,711.8,1431.2,2179.4,1.84
+2026-12-15,18,sign,cellular-usb,night-20261215,ok,c-new,threshold-mldsa44,200,0,644.2,1222.4,1918.1,1.77
 2026-12-15,18,sign,cellular-usb,night-20261215,ok,c-open,threshold-mldsa44,175,0,271.8,937.9,1868.6,1.86
 2026-12-15,18,sign,cellular-usb,night-20261215,ok,c-open,threshold-mldsa65,50,0,487.4,1179.5,1647.1,1.86
 2026-12-15,18,sign,cellular-usb,night-20261215,ok,c-open,threshold-mldsa87,50,0,350.4,1057.0,1385.0,1.44

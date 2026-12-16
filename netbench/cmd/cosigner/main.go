@@ -110,6 +110,44 @@ func echo(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// echot: like echo, but the reply is [recv ns][send ns][proc ns] (3 x uint64 big endian) + the payload.
+// recv = wall clock right after the frame was read, send = right before the reply is written, proc = send - recv
+// (monotonic). Optional per-message log (-timelog): recv, send, write-done (ns), payload size. No secrets.
+var timelog *os.File
+
+func echot(w http.ResponseWriter, r *http.Request) {
+	c, done, ok := accept(w, r)
+	if !ok {
+		return
+	}
+	defer done()
+	for {
+		ctx, cancel := readCtx(r)
+		typ, data, err := c.Read(ctx)
+		if err != nil {
+			cancel()
+			return
+		}
+		tRecv := time.Now()
+		out := make([]byte, 24+len(data))
+		copy(out[24:], data)
+		tSend := time.Now()
+		binary.BigEndian.PutUint64(out[0:], uint64(tRecv.UnixNano()))
+		binary.BigEndian.PutUint64(out[8:], uint64(tSend.UnixNano()))
+		binary.BigEndian.PutUint64(out[16:], uint64(tSend.Sub(tRecv).Nanoseconds()))
+		err = c.Write(ctx, typ, out)
+		if timelog != nil {
+			fmt.Fprintf(timelog, "%d,%d,%d,%d\n", tRecv.UnixNano(), tSend.UnixNano(), time.Now().UnixNano(), len(data))
+		} else {
+			log.Printf("echot recv_ns=%d send_ns=%d done_ns=%d size=%d", tRecv.UnixNano(), tSend.UnixNano(), time.Now().UnixNano(), len(data)) // journal; payload not logged
+		}
+		cancel()
+		if err != nil {
+			return
+		}
+	}
+}
+
 func sign(w http.ResponseWriter, r *http.Request) {
 	c, done, ok := accept(w, r)
 	if !ok {
@@ -222,7 +260,15 @@ func main() {
 	tokenFile := flag.String("token-file", filepath.Join(home, ".cosigner-token"), "file with the lab token")
 	maxConns := flag.Int("max-conns", 8, "max concurrent connections")
 	allowNonLoopback := flag.Bool("allow-non-loopback", false, "explicitly allow listening on a non-loopback address (LAN baseline only)")
+	timelogPath := flag.String("timelog", "", "append one line per /echot message: recv ns, send ns, write-done ns, size (no secrets)")
 	flag.Parse()
+	if *timelogPath != "" {
+		f, err := os.OpenFile(*timelogPath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
+		if err != nil {
+			log.Fatalf("timelog: %v", err)
+		}
+		timelog = f
+	}
 
 	host, _, err := net.SplitHostPort(*listen)
 	if err != nil {
@@ -237,6 +283,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/healthz", auth(func(w http.ResponseWriter, r *http.Request) { fmt.Fprintln(w, "ok") }))
 	mux.HandleFunc("/echo", auth(echo))
+	mux.HandleFunc("/echot", auth(echot))
 	mux.HandleFunc("/sign", auth(sign))
 	srv := &http.Server{Addr: *listen, Handler: mux, ReadHeaderTimeout: 10 * time.Second}
 	log.Printf("cosigner (LAB, test keys only) listening on %s, max %d connections", *listen, *maxConns)

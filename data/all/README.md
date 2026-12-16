@@ -2,7 +2,7 @@
 
 One file per day and kind: `signatures-DATE.csv.gz`, `logins-DATE.csv.gz`, `echo-DATE.csv.gz`. `sessions.csv` summarises by date and hour.
 
-Totals: 77666 signatures, 20 logins, 51603 echo samples.
+Totals: 77716 signatures, 45 logins, 51603 echo samples.
 
 - `date`/`time` are US Pacific time. For rows without their own timestamp they are the END of the chunk that contains the row.
 - `status`: `ok`, `pilot` (method checks) or `excluded` (aborted or discarded runs). Analyse `ok` rows; others are kept for transparency.
