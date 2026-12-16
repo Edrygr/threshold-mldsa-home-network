@@ -2,7 +2,7 @@
 
 One file per day and kind: `signatures-DATE.csv.gz`, `logins-DATE.csv.gz`, `echo-DATE.csv.gz`. `sessions.csv` summarises by date and hour.
 
-Totals: 108766 signatures, 17170 logins, 51603 echo samples.
+Totals: 111266 signatures, 18170 logins, 51603 echo samples.
 
 - `date`/`time` are US Pacific time. For rows without their own timestamp they are the END of the chunk that contains the row.
 - `blocks.csv` lists every attempted block, including failed ones (`rc` != 0, e.g. connection timeouts). Failed blocks have no rows in the sample files: report failure rates from here.
