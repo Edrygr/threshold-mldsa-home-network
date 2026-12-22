@@ -13,6 +13,8 @@ SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', '-o', 'ServerAli
 UYU = 'ws://REMOTE_SSH_HOST.duckdns.org:8787'; UYNAME = 'REMOTE_SSH_HOST.duckdns.org'; UYTOK = '$HOME/.mldsa-lab-token-remote'
 B = 'wss://cosigner-cf.example.com'; C = 'wss://cosigner.example.com'; CNAME = 'cosigner.example.com'
 IN = [('uy-open', UYU, 'open'), ('uy-new', UYU, 'new')]
+LAN = 'ws://COSIGNER_HOST:8787'
+LOCAL = [('lan', LAN, 'open'), ('b-open', B, 'open'), ('b-new', B, 'new'), ('c-open', C, 'open'), ('c-new', C, 'new')]
 OUT = [('b-open', B, 'open'), ('b-new', B, 'new'), ('c-open', C, 'open'), ('c-new', C, 'new')]
 SLOTS = 15; CADENCE = dt.timedelta(hours=4); MAXRUN = dt.timedelta(hours=3, minutes=40)
 now = dt.datetime.now
@@ -63,11 +65,12 @@ def block(sd, side, kind, route, url, conn, x, n, seq):
     d = f'{sd}/{side}/chunks'; os.makedirs(d, exist_ok=True); u(sd)
     tag = {'sign': f'p{x}-{route}', 'login': f'login-{x}-{route}', 'echo': f'echo-{route}-{x}'}[kind]
     f = f'{d}/{seq:05d}-{tag}.csv'; s = now(); rl = ''
-    if side == 'in':
-        tf = ['-token-file', UYTOK]
-        if kind == 'sign': cmd = ['./netclient-mac-uy', '-mode', 'sign', '-url', url, '-conn', conn, '-p', str(x), '-count', str(n), '-warmup', '1', *tf, '-out', f]
+    if side in ('in', 'local'):
+        tf = ['-token-file', UYTOK] if side == 'in' else []
+        NC = './netclient-mac-uy' if side == 'in' else './netclient-mac'
+        if kind == 'sign': cmd = [NC, '-mode', 'sign', '-url', url, '-conn', conn, '-p', str(x), '-count', str(n), '-warmup', '1', *tf, '-out', f]
         elif kind == 'login': cmd = ['./loginclient', '-url', url, '-conn', conn, '-alg', x, '-count', str(n), *tf, '-out', f]
-        else: cmd = ['./netclient-mac-uy', '-mode', 'echo', '-url', url, '-conn', conn, '-sizes', '32,1024', '-count', str(n), '-warmup', '2', '-gap', '300ms' if x == 'spaced' else '0', *tf, '-out', f]
+        else: cmd = [NC, '-mode', 'echo', '-url', url, '-conn', conn, '-sizes', '32,1024', '-count', str(n), '-warmup', '2', '-gap', '300ms' if x == 'spaced' else '0', *tf, '-out', f]
         r = run_user(cmd, 480); out = r.stdout; rc = r.returncode
         rl = sh('true')
     else:
@@ -116,6 +119,7 @@ def plan_for(i):
         for rt, url, conn in conds:
             plan += [(side, 'sign', rt, url, conn, 44, 50)] * 14
             plan += [(side, 'login', rt, url, conn, a, 50) for a in ('mldsa', 'ecdsa') for _ in range(2)]
+    if i >= 5: plan += [('local', 'sign', rt, url, conn, 44, 50) for rt, url, conn in LOCAL for _ in range(20)]
     plan += [('in', 'sign', 'uy-open', UYU, 'open', p, 50) for p in (65, 87)] + [('out', 'sign', 'b-open', B, 'open', p, 50) for p in (65, 87)]
     plan += [('in', 'echo', 'uy-open', UYU, 'open', m, 100 if m == 'burst' else 30) for m in ('burst', 'spaced')]
     plan += [('out', 'echo', r_, u_, 'open', m, 100 if m == 'burst' else 30) for r_, u_, _ in (OUT[0], OUT[2]) for m in ('burst', 'spaced')]
@@ -127,7 +131,7 @@ def run_slot(i, t0):
     why = preflight()
     if why:
         log('slot skipped', slot, why); open(f'{D}/skips.csv', 'a').write(f'{slot},{why}\n'); return
-    log('slot start', slot); sh('pmset -c lowpowermode 1'); seq = {'in': 0, 'out': 0}; bad = 0; t_end = now() + MAXRUN; nb = 0; nfail = 0
+    log('slot start', slot); sh('pmset -c lowpowermode 1'); seq = {'in': 0, 'out': 0, 'local': 0}; bad = 0; t_end = now() + MAXRUN; nb = 0; nfail = 0
     try:
         metrics(slot, 'start', sd)
         for (side, kind, rt, url, conn, x, n) in plan_for(i):
@@ -148,10 +152,10 @@ if __name__ == '__main__':
     os.makedirs(D, exist_ok=True); u(D)
     caf = subprocess.Popen(['caffeinate', '-i', '-s', '-w', str(os.getpid())])
     first = dt.datetime(2026, 12, 21, 16, 30)
-    if now() > first: first = now().replace(minute=30, second=0, microsecond=0) + dt.timedelta(hours=1)
     slots = [first + k * CADENCE for k in range(SLOTS)]
     try:
         for i, t0 in enumerate(slots):
+            if os.path.isdir(f'{D}/slot-{t0:%Y%m%d-%H%M}') or t0 + CADENCE < now(): continue  # already run or missed
             log('next slot', i + 1, 'of', SLOTS, t0)
             while now() < t0 and not stop(): time.sleep(20)
             if stop(): break
