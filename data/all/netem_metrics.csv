@@ -1,3 +1,4 @@
 time,tag,ping_lan_avg,ping_lan_max,ping_lan_loss,vm_load1,vm_root_qdisc,wifi_rssi,wifi_txrate,mac_load1,power
 2026-12-27T08:31:09,start,7.722,15.217,0.0,0.00,fq_codel,-71,136.0,2.63,AC
 2026-12-27T09:33:46,n50-b25-l3-open-r1,4.353,7.643,0.0,0.01,fq_codel,-70,216.0,3.9,AC
+2026-12-27T11:22:38,n5-b25-l0-open-r2,5.351,8.013,0.0,0.12,fq_codel,-71,216.0,2.53,AC
