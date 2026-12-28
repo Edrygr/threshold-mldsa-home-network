@@ -5,3 +5,4 @@ time,tag,ping_lan_avg,ping_lan_max,ping_lan_loss,vm_load1,vm_root_qdisc,wifi_rss
 2026-12-27T12:59:55,n200-b25-l0-open-r2,5.545,8.944,0.0,0.00,fq_codel,-70,51.0,2.46,AC
 2026-12-27T14:15:19,n20-b5-l0-open-r1,8.064,23.648,0.0,0.13,fq_codel,-71,216.0,1.67,AC
 2026-12-27T15:39:40,n0-b0-l0-open-r1,7.039,23.318,0.0,0.07,fq_codel,-71,144.0,1.92,AC
+2026-12-27T18:18:14,n200-b25-l0-open-r1,24.858,43.212,0.0,0.00,fq_codel,-69,204.0,3.94,AC
