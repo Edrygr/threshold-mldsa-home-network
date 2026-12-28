@@ -1538,5 +1538,13 @@ date,hour,operation,network,campaign,status,route,scheme,netem_rtt_ms,netem_bw_m
 2026-12-27,18,sign,home-wifi-lan-netem,netem,ok,lan,threshold-mldsa44,200,25,0,1000,0,734.2,3153.0,4427.1,1.84
 2026-12-27,18,sign,home-wifi-lan-netem,netem,ok,lan,threshold-mldsa44,5,1,0,2000,0,237.0,876.2,1313.2,1.81
 2026-12-27,18,sign,home-wifi-lan-netem,netem,ok,lan,threshold-mldsa44,50,5,0,2000,0,228.7,844.2,1272.5,1.79
+2026-12-27,19,sign,home-wifi-lan-netem,netem,ok,lan,threshold-mldsa44,0,0,0,2000,0,32.1,109.6,159.5,1.80
+2026-12-27,19,sign,home-wifi-lan-netem,netem,ok,lan,threshold-mldsa44,100,1,0,2000,0,516.3,2029.5,3041.8,1.79
 2026-12-27,19,sign,home-wifi-lan-netem,netem,ok,lan,threshold-mldsa44,100,100,0,1500,0,336.3,1325.7,1977.0,1.77
 2026-12-27,19,sign,home-wifi-lan-netem,netem,ok,lan,threshold-mldsa44,5,100,0,4000,0,49.3,184.4,283.9,1.83
+2026-12-27,19,sign,home-wifi-lan-netem,netem,ok,lan,threshold-mldsa44,50,25,0.5,1000,0,237.1,904.6,1206.4,1.82
+2026-12-27,20,sign,home-wifi-lan-netem,netem,ok,lan,threshold-mldsa44,100,25,0,2000,0,351.8,1369.6,2294.5,1.79
+2026-12-27,20,sign,home-wifi-lan-netem,netem,ok,lan,threshold-mldsa44,50,25,0.5,1000,0,298.9,990.9,1514.8,1.77
+2026-12-27,20,sign,home-wifi-lan-netem,netem,ok,lan-new,threshold-mldsa44,200,25,0,1000,0,1355.0,3237.5,4446.1,1.81
+2026-12-27,21,sign,home-wifi-lan-netem,netem,ok,lan,threshold-mldsa44,100,100,0,2000,0,350.1,1345.3,2000.7,1.78
+2026-12-27,21,sign,home-wifi-lan-netem,netem,ok,lan-new,threshold-mldsa44,200,25,0,1000,0,1294.3,3170.2,4463.6,1.77
