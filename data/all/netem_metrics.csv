@@ -8,3 +8,4 @@ time,tag,ping_lan_avg,ping_lan_max,ping_lan_loss,vm_load1,vm_root_qdisc,wifi_rss
 2026-12-27T18:18:14,n200-b25-l0-open-r1,24.858,43.212,0.0,0.00,fq_codel,-69,204.0,3.94,AC
 2026-12-27T19:18:58,n5-b100-l0-open-r1,6.868,10.619,0.0,0.18,fq_codel,-70,216.0,2.56,AC
 2026-12-27T21:46:38,n100-b100-l0-open-r2,4.901,8.351,0.0,0.07,fq_codel,-72,216.0,2.02,AC
+2026-12-27T23:05:51,n20-b1-l0-open-r2,6.443,16.138,0.0,0.08,fq_codel,-69,144.0,3.21,AC
